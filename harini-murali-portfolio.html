@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harini Murali — Candidate File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10182B;
+    --ink-2:#182240;
+    --ink-3:#1F2B4D;
+    --paper:#F1EDE3;
+    --ochre:#C99A3E;
+    --ochre-dim:#8f7135;
+    --teal:#4FA394;
+    --text:#E9E6DC;
+    --text-dim:#98A0B5;
+    --line:rgba(233,230,220,0.14);
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ochre);color:var(--ink);}
+  a{color:var(--ochre);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--ochre); outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Fraunces', serif;}
+
+  /* ---------- Folder tab header ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--maxw); margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+  }
+  .tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.12em;
+    background:var(--ochre); color:var(--ink);
+    padding:6px 12px 5px;
+    border-radius:2px 2px 0 0;
+    font-weight:600;
+  }
+  nav.index{
+    display:flex; gap:22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.06em;
+  }
+  nav.index a{
+    color:var(--text-dim); text-decoration:none;
+    padding:4px 0; border-bottom:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  nav.index a:hover{ color:var(--text); border-color:var(--ochre); }
+  @media (max-width:640px){ nav.index{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:var(--maxw); margin:0 auto;
+    padding:64px 24px 40px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.18em;
+    color:var(--ochre); text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:1px; background:var(--ochre);
+  }
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(2.6rem, 7vw, 4.4rem);
+    line-height:0.98;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .role-line{
+    font-size:1.05rem; color:var(--text-dim);
+    max-width:56ch;
+    margin:0 0 26px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:8px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--text-dim);
+    margin-bottom:34px;
+  }
+  .contact-row a{ color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--line); }
+  .contact-row a:hover{ color:var(--ochre); border-color:var(--ochre); }
+
+  .stamp{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--teal);
+    color:var(--teal);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    padding:7px 14px;
+    border-radius:3px;
+    transform:rotate(-2deg);
+  }
+  .stamp::before{ content:"●"; font-size:8px; }
+
+  /* ---------- KPI ticker (signature element) ---------- */
+  .ticker-wrap{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--ink-2);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+  }
+  .ticker-wrap::before, .ticker-wrap::after{
+    content:""; position:absolute; top:0; bottom:0; width:60px; z-index:2;
+  }
+  .ticker-wrap::before{ left:0; background:linear-gradient(90deg, var(--ink-2), transparent); }
+  .ticker-wrap::after{ right:0; background:linear-gradient(270deg, var(--ink-2), transparent); }
+  .ticker-track{
+    display:inline-flex;
+    animation:scroll 32s linear infinite;
+    padding:13px 0;
+  }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .ticker-item{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:.04em;
+    color:var(--text-dim);
+    padding:0 26px;
+    display:inline-flex; align-items:center; gap:10px;
+    border-right:1px solid var(--line);
+  }
+  .ticker-item strong{ color:var(--ochre); font-weight:600; }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation:none; flex-wrap:wrap; }
+  }
+
+  /* ---------- Sections ---------- */
+  section{
+    max-width:var(--maxw); margin:0 auto;
+    padding:56px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{ border-bottom:none; }
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:28px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--ochre-dim);
+  }
+  h2.sec-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .sec-body p{ color:var(--text); max-width:70ch; }
+  .sec-body p.lede{ font-size:1.05rem; color:var(--text); }
+
+  /* skills */
+  .tag-grid{ display:flex; flex-wrap:wrap; gap:10px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--text);
+    border:1px solid var(--line);
+    background:var(--ink-2);
+    padding:7px 12px;
+    border-radius:3px;
+  }
+
+  /* experience */
+  .entry{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .entry:first-of-type{ border-top:none; }
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--text-dim);
+    letter-spacing:.03em;
+  }
+  .entry-role{
+    font-family:'Fraunces', serif;
+    font-weight:600; font-size:1.12rem;
+    margin:0 0 2px;
+  }
+  .entry-org{
+    color:var(--teal);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    margin-bottom:12px;
+    letter-spacing:.02em;
+  }
+  ul.bullets{ margin:0; padding-left:18px; }
+  ul.bullets li{ margin-bottom:8px; color:var(--text); }
+  ul.bullets li::marker{ color:var(--ochre); }
+  @media (max-width:640px){
+    .entry{ grid-template-columns:1fr; gap:6px; }
+  }
+
+  /* education / project cards */
+  .card{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 24px;
+    margin-bottom:14px;
+  }
+  .card-title{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:1.08rem; margin:0 0 4px;
+  }
+  .card-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--text-dim);
+    margin-bottom:10px;
+  }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .split{ grid-template-columns:1fr; } }
+
+  .cert-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .cert-list li{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    color:var(--text-dim);
+    padding-left:18px; position:relative;
+  }
+  .cert-list li::before{
+    content:"—"; position:absolute; left:0; color:var(--ochre);
+  }
+
+  /* footer */
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:48px 24px 64px;
+    display:flex; flex-wrap:wrap; gap:24px;
+    align-items:center; justify-content:space-between;
+  }
+  .footer-note{ color:var(--text-dim); font-size:13px; max-width:40ch; }
+  .cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--ink); background:var(--ochre);
+    padding:12px 20px; border-radius:3px;
+    text-decoration:none;
+    display:inline-block;
+    transition:background .15s ease;
+  }
+  .cta:hover{ background:#e0b458; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="tab">HM · FILE 001</span>
+    <nav class="index">
+      <a href="#profile">Profile</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#education">Education</a>
+      <a href="#more">More</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Candidate File — Open Record</div>
+  <h1 class="name display">Harini<br>Murali</h1>
+  <p class="role-line">MSc International Business &amp; Management candidate with experience across client service, business development and commercial analysis — building toward strategy and consulting.</p>
+
+  <div class="contact-row">
+    <span>Leicester, UK</span>
+    <a href="tel:07352678293">07352 678293</a>
+    <a href="mailto:harinimurali84@gmail.com">harinimurali84@gmail.com</a>
+    <a href="#" onclick="return false;">LinkedIn ↗</a>
+  </div>
+
+  <span class="stamp">Open to opportunities</span>
+</div>
+
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item"><strong>50–70+</strong> client interactions handled daily</span>
+    <span class="ticker-item"><strong>+15–20%</strong> resolution efficiency improvement</span>
+    <span class="ticker-item"><strong>95%+</strong> SLA compliance sustained</span>
+    <span class="ticker-item"><strong>1,000+</strong> records reported accurately per month</span>
+    <span class="ticker-item"><strong>105</strong> employees analysed in dissertation study</span>
+    <span class="ticker-item"><strong>50–70+</strong> client interactions handled daily</span>
+    <span class="ticker-item"><strong>+15–20%</strong> resolution efficiency improvement</span>
+    <span class="ticker-item"><strong>95%+</strong> SLA compliance sustained</span>
+    <span class="ticker-item"><strong>1,000+</strong> records reported accurately per month</span>
+    <span class="ticker-item"><strong>105</strong> employees analysed in dissertation study</span>
+  </div>
+</div>
+
+<section id="profile">
+  <div class="sec-head">
+    <span class="sec-num mono">01</span>
+    <h2 class="sec-title">Profile</h2>
+  </div>
+  <div class="sec-body">
+    <p class="lede">Demonstrated ability to manage 50–70+ client interactions daily, improve resolution efficiency by 15–20%, and maintain accurate reporting across 1,000+ records per month. Strong problem-solving, stakeholder communication, market research and data-driven decision-making skills, with an interest in strategy and consulting.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head">
+    <span class="sec-num mono">02</span>
+    <h2 class="sec-title">Core Skills</h2>
+  </div>
+  <div class="tag-grid">
+    <span class="tag">Structured Problem Solving</span>
+    <span class="tag">Data Analysis &amp; Excel</span>
+    <span class="tag">Market &amp; Competitor Research</span>
+    <span class="tag">Client &amp; Stakeholder Communication</span>
+    <span class="tag">Commercial Analysis</span>
+    <span class="tag">Business Development</span>
+    <span class="tag">Process Improvement</span>
+    <span class="tag">Problem Diagnosis</span>
+    <span class="tag">Presentation &amp; Insight Generation</span>
+    <span class="tag">Target Management</span>
+    <span class="tag">Negotiation</span>
+    <span class="tag">Adaptability</span>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-head">
+    <span class="sec-num mono">03</span>
+    <h2 class="sec-title">Professional Experience</h2>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date mono">Jun 2026 – Aug 2026</div>
+    <div>
+      <p class="entry-role">Business Development Intern</p>
+      <p class="entry-org">Blackmount Consultancy — Leeds</p>
+      <ul class="bullets">
+        <li>Researched prospective clients, target markets and growth opportunities to support business development planning.</li>
+        <li>Conducted market and competitor research to identify commercial opportunities and strengthen understanding of target markets.</li>
+        <li>Supported lead generation and prospect outreach, helping identify and engage potential business opportunities.</li>
+        <li>Prepared business development materials and supported client communication, contributing to relationship-building and commercial discussions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date mono">Mar 2025 – Sep 2025</div>
+    <div>
+      <p class="entry-role">Technical Support Engineer</p>
+      <p class="entry-org">Movate Technologies</p>
+      <ul class="bullets">
+        <li>Managed 50–70+ client interactions daily, diagnosing needs and delivering tailored solutions while maintaining client satisfaction and retention.</li>
+        <li>Improved resolution efficiency by 15–20% through structured problem diagnosis and effective decision-making under pressure.</li>
+        <li>Maintained 100% accurate reporting across 1,000+ records per month, supporting data-driven performance tracking and operational decisions.</li>
+        <li>Consistently achieved 95%+ SLA compliance, demonstrating ownership, reliability and performance against demanding targets.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date mono">Jun 2024 – Mar 2025</div>
+    <div>
+      <p class="entry-role">Technical Support Associate</p>
+      <p class="entry-org">Sutherland</p>
+      <ul class="bullets">
+        <li>Handled high-volume customer interactions, applying communication, persuasion and problem-solving skills to understand and resolve client needs.</li>
+        <li>Identified recurring issues and contributed to process improvements that reduced repeat queries and improved service efficiency.</li>
+        <li>Collaborated with internal teams to improve service delivery and customer experience.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date mono">Feb 2024 – Apr 2024</div>
+    <div>
+      <p class="entry-role">Business Intern</p>
+      <p class="entry-org">Society Tea Pvt Ltd</p>
+      <ul class="bullets">
+        <li>Conducted business and market analysis to identify performance trends and potential growth opportunities.</li>
+        <li>Presented findings to stakeholders, translating analysis into business-focused insights and supporting strategic discussions.</li>
+        <li>Supported operational processes and contributed to workflow efficiency improvements.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="sec-head">
+    <span class="sec-num mono">04</span>
+    <h2 class="sec-title">Selected Analytical Project</h2>
+  </div>
+  <div class="card">
+    <p class="card-title">BBA Dissertation — Employee Satisfaction Study</p>
+    <p class="card-meta">Society Tea Pvt. Ltd.</p>
+    <ul class="bullets">
+      <li>Analysed data from 105 employees using statistical tools to identify key performance and engagement drivers.</li>
+      <li>Generated actionable insights into workforce trends, productivity and retention factors.</li>
+      <li>Presented findings in a structured report, translating data into business-focused recommendations.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head">
+    <span class="sec-num mono">05</span>
+    <h2 class="sec-title">Education</h2>
+  </div>
+  <div class="split">
+    <div class="card">
+      <p class="card-title">MSc International Business &amp; Management</p>
+      <p class="card-meta">University of Leicester · Expected 2026 · Distinction expected</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Bachelor of Business Administration</p>
+      <p class="card-meta">University of Madras · 2021–2024 · CGPA 7.3/10</p>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="sec-head">
+    <span class="sec-num mono">06</span>
+    <h2 class="sec-title">Leadership &amp; Certifications</h2>
+  </div>
+  <div class="split">
+    <div>
+      <p class="card-meta" style="margin-bottom:12px;">Leadership &amp; Activities</p>
+      <ul class="cert-list">
+        <li>Department Secretary, BBA Department — University of Madras, 2024</li>
+        <li>Sports Volunteer, High School — C.S.I Bain School, 2019</li>
+      </ul>
+    </div>
+    <div>
+      <p class="card-meta" style="margin-bottom:12px;">Certifications</p>
+      <ul class="cert-list">
+        <li>Microsoft Office — Excel, Word, PowerPoint</li>
+        <li>Fundamentals of Operations Management — Alison</li>
+        <li>Management Skills for Business Professionals — Alison</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-note">Based in Leicester, UK — open to relocating for the right opportunity in strategy, consulting or business development.</p>
+  <a class="cta" href="mailto:harinimurali84@gmail.com">Get in touch</a>
+</footer>
+
+</body>
+</html>
